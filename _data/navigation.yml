@@ -1,0 +1,11 @@
+main:
+  - title: "Background"
+    url: /background/
+  - title: "Method"
+    url: /method/
+  - title: "Expected Results"
+    url: /expected/
+  - title: "Goals"
+    url: /goals/
+  - title: "References"
+    url: /references/

@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Preview: Teleporting GKP States</title>
+<style>
+  :root {
+    --bg: #ffffff;
+    --bg-alt: #f8f9fa;
+    --text: #333333;
+    --heading: #000000;
+    --accent: #555555;
+    --link: #000000;
+    --border: #dddddd;
+    --code-bg: #f4f4f4;
+    --nav-bg: #ffffff;
+    --max-w: 860px;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    font-size: 16px;
+    line-height: 1.7;
+    color: var(--text);
+    background: var(--bg);
+  }
+
+  /* Top nav */
+  .masthead {
+    position: sticky; top: 0; z-index: 50;
+    background: var(--nav-bg);
+    border-bottom: 1px solid var(--border);
+    padding: 0 20px;
+  }
+  .masthead-inner {
+    max-width: var(--max-w);
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 56px;
+  }
+  .site-title {
+    color: var(--heading);
+    font-size: 18px;
+    font-weight: 700;
+    text-decoration: none;
+  }
+  .site-title:hover { text-decoration: underline; }
+  .nav-links { display: flex; gap: 6px; flex-wrap: wrap; }
+  .nav-links a {
+    color: var(--text);
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: 600;
+    padding: 6px 10px;
+    border-radius: 4px;
+    transition: background 0.15s, color 0.15s;
+  }
+  .nav-links a:hover,
+  .nav-links a.active {
+    color: var(--heading);
+    background: #eeeeee;
+  }
+
+  /* Page container */
+  .page-content {
+    max-width: var(--max-w);
+    margin: 0 auto;
+    padding: 40px 24px 80px;
+  }
+  .page-title {
+    font-size: 32px;
+    font-weight: 700;
+    color: var(--heading);
+    margin-bottom: 28px;
+    padding-bottom: 12px;
+    border-bottom: 2px solid var(--heading);
+  }
+
+  /* Markdown content */
+  .md-body h1 { font-size: 26px; color: var(--heading); margin: 36px 0 14px; }
+  .md-body h2 { font-size: 21px; color: var(--heading); margin: 30px 0 10px; }
+  .md-body h3 { font-size: 18px; color: var(--heading); margin: 24px 0 8px; }
+  .md-body p { margin: 12px 0; }
+  .md-body ul, .md-body ol { margin: 10px 0 10px 24px; }
+  .md-body li { margin: 4px 0; }
+  .md-body a { color: var(--link); text-decoration: underline; font-weight: bold; }
+  .md-body a:hover { color: #666666; }
+  .md-body strong { color: var(--heading); }
+  .md-body em { font-style: italic; }
+  .md-body blockquote {
+    margin: 16px 0;
+    padding: 12px 20px;
+    border-left: 4px solid var(--accent);
+    background: var(--bg-alt);
+    color: var(--heading);
+  }
+  .md-body blockquote p { margin: 4px 0; }
+  .md-body hr {
+    border: none;
+    border-top: 1px solid var(--border);
+    margin: 32px 0;
+  }
+  .md-body code {
+    background: var(--code-bg);
+    padding: 2px 6px;
+    border-radius: 3px;
+    font-size: 14px;
+    font-family: "SF Mono", Menlo, Consolas, monospace;
+    border: 1px solid var(--border);
+  }
+  .md-body pre {
+    background: var(--code-bg);
+    padding: 16px;
+    border-radius: 6px;
+    overflow-x: auto;
+    margin: 14px 0;
+    border: 1px solid var(--border);
+  }
+  .md-body pre code {
+    background: none;
+    padding: 0;
+    font-size: 13px;
+    border: none;
+  }
+  .md-body table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 16px 0;
+    font-size: 14px;
+  }
+  .md-body th {
+    background: var(--bg-alt);
+    color: var(--heading);
+    font-weight: 700;
+    padding: 10px 12px;
+    text-align: left;
+    border-bottom: 2px solid var(--heading);
+  }
+  .md-body td {
+    padding: 8px 12px;
+    border-bottom: 1px solid var(--border);
+  }
+  .md-body tr:hover td { background: #f9f9f9; }
+
+  /* MathJax overrides */
+  mjx-container { color: var(--heading) !important; }
+
+  /* Sections (tabs) */
+  .section { display: none; }
+  .section.active { display: block; }
+
+  /* Footer */
+  .site-footer {
+    text-align: center;
+    padding: 24px;
+    color: #666;
+    font-size: 12px;
+    border-top: 1px solid var(--border);
+    margin-top: 60px;
+  }
+
+  @media (max-width: 600px) {
+    .nav-links a { font-size: 12px; padding: 5px 7px; }
+    .page-title { font-size: 24px; }
+    .md-body h1 { font-size: 22px; }
+  }
+</style>
+
+<script>
+window.MathJax = {
+  tex: {
+    inlineMath: [['$','$'], ['\\(','\\)']],
+    displayMath: [['$$','$$'],['\\[','\\]']]
+  },
+  options: {
+    skipHtmlTags: ['script','noscript','style','textarea','pre','code']
+  }
+};
+</script>
+<script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+</head>
+<body>
+
+<header class="masthead">
+  <div class="masthead-inner">
+    <a class="site-title" href="#" onclick="showSection('home')">Teleporting GKP States</a>
+    <nav class="nav-links" id="nav">
+      <a href="#" data-section="home" class="active" onclick="showSection('home')">Home</a>
+      <a href="#" data-section="background" onclick="showSection('background')">Background</a>
+      <a href="#" data-section="method" onclick="showSection('method')">Method</a>
+      <a href="#" data-section="expected" onclick="showSection('expected')">Expected Results</a>
+      <a href="#" data-section="goals" onclick="showSection('goals')">Goals</a>
+      <a href="#" data-section="references" onclick="showSection('references')">References</a>
+    </nav>
+  </div>
+</header>
+
+<div class="page-content">
+  <div class="section active" id="sec-home">
+    <h1 class="page-title">Teleporting GKP States</h1>
+    <div class="md-body" id="md-home"></div>
+  </div>
+  <div class="section" id="sec-background">
+    <h1 class="page-title">Background</h1>
+    <div class="md-body" id="md-background"></div>
+  </div>
+  <div class="section" id="sec-method">
+    <h1 class="page-title">Method</h1>
+    <div class="md-body" id="md-method"></div>
+  </div>
+  <div class="section" id="sec-expected">
+    <h1 class="page-title">Expected Results</h1>
+    <div class="md-body" id="md-expected"></div>
+  </div>
+  <div class="section" id="sec-goals">
+    <h1 class="page-title">Goals</h1>
+    <div class="md-body" id="md-goals"></div>
+  </div>
+  <div class="section" id="sec-references">
+    <h1 class="page-title">References</h1>
+    <div class="md-body" id="md-references"></div>
+  </div>
+</div>
+
+<footer class="site-footer">
+  MathQuantum 2026 High School Fellowship &middot; Local preview only
+</footer>
+
+<script>
+// Strip YAML front matter from markdown
+function stripFrontMatter(text) {
+  const m = text.match(/^---\s*\n[\s\S]*?\n---\s*\n/);
+  return m ? text.slice(m[0].length) : text;
+}
+
+// Protect LaTeX from marked.js mangling
+function protectMath(text) {
+  const blocks = [];
+  text = text.replace(/\$\$[\s\S]*?\$\$/g, m => { blocks.push(m); return '\x00MATH' + (blocks.length-1) + '\x00'; });
+  text = text.replace(/\\\[[\s\S]*?\\\]/g, m => { blocks.push(m); return '\x00MATH' + (blocks.length-1) + '\x00'; });
+  text = text.replace(/\\\(.*?\\\)/g, m => { blocks.push(m); return '\x00MATH' + (blocks.length-1) + '\x00'; });
+  text = text.replace(/\$[^$]*?\$/g, m => { blocks.push(m); return '\x00MATH' + (blocks.length-1) + '\x00'; });
+  return { text, blocks };
+}
+function restoreMath(html, blocks) {
+  return html.replace(/\x00MATH(\d+)\x00/g, (_, i) => blocks[parseInt(i)]);
+}
+
+function renderMarkdown(raw) {
+  const stripped = stripFrontMatter(raw);
+  const { text, blocks } = protectMath(stripped);
+  let html = marked.parse(text);
+  html = restoreMath(html, blocks);
+  return html;
+}
+
+const pages = {
+  home:       'index.md',
+  background: '_pages/background.md',
+  method:     '_pages/method.md',
+  expected:   '_pages/expected.md',
+  goals:      '_pages/goals.md',
+  references: '_pages/references.md'
+};
+
+async function loadPage(name) {
+  try {
+    const resp = await fetch(pages[name]);
+    if (!resp.ok) throw new Error(resp.statusText);
+    const raw = await resp.text();
+    document.getElementById('md-' + name).innerHTML = renderMarkdown(raw);
+    if (window.MathJax && MathJax.typesetPromise) {
+      MathJax.typesetPromise([document.getElementById('md-' + name)]);
+    }
+  } catch(e) {
+    document.getElementById('md-' + name).innerHTML = '<p style="color:#f44">Could not load ' + pages[name] + ': ' + e.message + '</p>';
+  }
+}
+
+function showSection(name) {
+  document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+  document.getElementById('sec-' + name).classList.add('active');
+  document.querySelectorAll('.nav-links a').forEach(a => {
+    a.classList.toggle('active', a.dataset.section === name);
+  });
+  window.scrollTo(0, 0);
+  // Load content if not yet loaded
+  const el = document.getElementById('md-' + name);
+  if (!el.innerHTML.trim()) loadPage(name);
+}
+
+// Load all pages on start
+Object.keys(pages).forEach(loadPage);
+</script>
+</body>
+</html>
